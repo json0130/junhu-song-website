@@ -91,7 +91,7 @@ export function AudioProvider({ children }) {
 
     // New track
     tearDown();
-    const audio = new Audio('/music/' + track.file);
+    const audio = new Audio(import.meta.env.BASE_URL + 'music/' + track.file);
     audio.crossOrigin = 'anonymous';
     audioRef.current = audio;
 

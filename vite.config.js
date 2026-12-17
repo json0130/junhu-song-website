@@ -1,3 +1,4 @@
+/* global process */
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
@@ -74,5 +75,6 @@ function musicScannerPlugin() {
 }
 
 export default defineConfig({
+  base: process.env.BASE_PATH || '/', // build for a sub-path, e.g. BASE_PATH=/svc/core/me/ npm run build
   plugins: [musicScannerPlugin(), react()],
 });
